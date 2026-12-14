@@ -40,7 +40,7 @@ CREATE TABLE loans (
     id INT AUTO_INCREMENT PRIMARY KEY,
 
     user_id INT NOT NULL,
-    copy_id INT NOT NULL,
+	book_id INT NOT NULL,
 
     loan_date DATE NOT NULL,
     due_date DATE NOT NULL,
