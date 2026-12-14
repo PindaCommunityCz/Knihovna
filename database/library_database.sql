@@ -132,4 +132,34 @@ VALUES
 ('matula', 'Jan', 'Matula', 'jan.matula@email.cz', 'heslo123', 'USER'),
 ('janda', 'Petr', 'Janda', 'petr.janda@email.cz', 'heslo123', 'USER');
 
-
+INSERT INTO books
+(title, isbn, description, publication_year, author_id)
+VALUES
+(
+    '1984',
+    '9780451524935',
+    'Dystopický román o totalitním režimu.',
+    1949,
+    1
+),
+(
+    'Hobit',
+    '9780261103344',
+    'Legendární pohádka, která zachycuje dobrodružství Bilba Pytlíka.',
+    1937,
+    2
+),
+(
+    'Pán prstenů',
+    '9780261102385',
+    'Epická fantasy trilogie.',
+    1954,
+    2
+),
+(
+    'Harry Potter a Kámen mudrců',
+    '9780747532699',
+    'První díl slavné série od J. K. Rowlingové.',
+    1997,
+    3
+);
