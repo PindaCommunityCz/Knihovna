@@ -57,10 +57,8 @@ CREATE TABLE loans (
         ON DELETE RESTRICT
         ON UPDATE CASCADE,
 
-    FOREIGN KEY (copy_id)
-        REFERENCES book_copies(id)
-        ON DELETE RESTRICT
-        ON UPDATE CASCADE
+	FOREIGN KEY (book_id)
+    REFERENCES books(id)
 );
 
 CREATE TABLE reservations (
@@ -133,8 +131,5 @@ INSERT INTO users
 VALUES
 ('matula', 'Jan', 'Matula', 'jan.matula@email.cz', 'heslo123', 'USER'),
 ('janda', 'Petr', 'Janda', 'petr.janda@email.cz', 'heslo123', 'USER');
-
-
-
 
 
