@@ -118,3 +118,19 @@ footer {
     text-align: center;
     margin: 30px;
 }
+
+.search-box input {
+    width: 300px;
+    padding: 10px;
+    border: 1px solid #dad9d9;
+    border-radius: 6px;
+}
+
+.search-box button {
+    padding: 10px 15px;
+    border: none;
+    background-color: #45a6bc;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+}
