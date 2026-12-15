@@ -12,7 +12,7 @@ body {
 }
 
 .navbar {
-    background-color: #45a6bc;
+    background-color: #c04cae;
 
     display: flex;
     justify-content: space-between;
@@ -35,7 +35,7 @@ body {
 }
 
 .nav-links a:hover {
-    color: #d16522;
+    color: #d1b722;
 }
 
 .hero {
@@ -65,7 +65,7 @@ body {
 }
 
 .btn:hover {
-    background-color: #d16522;
+    background-color: #d1b722;
 }
 
 footer {
@@ -102,7 +102,7 @@ footer {
 .book-card button {
     padding: 10px 15px;
     border: none;
-    background-color: #45a6bc;
+    background-color: #c04cae;
     color: white;
     border-radius: 6px;
     cursor: pointer;
@@ -129,7 +129,7 @@ footer {
 .search-box button {
     padding: 10px 15px;
     border: none;
-    background-color: #45a6bc;
+    background-color: #c04cae;
     color: white;
     border-radius: 6px;
     cursor: pointer;
