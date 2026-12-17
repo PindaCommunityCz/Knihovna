@@ -47,14 +47,17 @@ $books = $stmt->fetchALL(PDO::FETCH_ASSOC);
 
         <h1 class="page-title">Seznam knih</h1>
 
-        <div class="search-box">
-            <input type="text" placeholder="Vyhledat knihu">
+        <form class="search-box" method="GET" action="books.php">
 
-            <button>
-                Hledat
-            </button>
-        </div>
 
+
+
+
+
+
+
+
+        
 
         <section class="books-container">
 
