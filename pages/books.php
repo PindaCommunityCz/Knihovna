@@ -48,16 +48,18 @@ $books = $stmt->fetchALL(PDO::FETCH_ASSOC);
         <h1 class="page-title">Seznam knih</h1>
 
         <form class="search-box" method="GET" action="books.php">
+            <input
+                type="text"
+                name="search"
+                placeholder="Vyhledat knihu"
+                value="<?= htmlspecialchars($search, ENT_QUOTES, 'UTF-8') ?>"
+            >    
 
+        <button type="submit">
+            Hledat
+        </button>    
 
-
-
-
-
-
-
-
-        
+        </form>
 
         <section class="books-container">
 
