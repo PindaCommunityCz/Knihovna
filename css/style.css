@@ -168,3 +168,31 @@ footer {
     border: 1px solid #cccccc;
     border-radius: 6px;
 }
+
+.page-title {
+    text-align: center;
+    margin-top: 40px;
+    color: #1e3a5f;
+}
+
+.search-box {
+    text-align: center;
+    margin: 30px;
+}
+
+.search-box input {
+    width: 300px;
+    padding: 10px;
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+}
+
+.search-box button {
+    padding: 10px 15px;
+    border: none;
+    background-color: #c04cae;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
