@@ -1,19 +1,40 @@
 <?php
 
 require_once __DIR__. "/../config/db.php";
+$search = trim($_GET['search'] ?? '');
 
 $sql = "
-    SELECT 
+    SELECT
         books.*,
         authors.first_name,
         authors.last_name
     FROM books
     JOIN authors
-    ON books.author_id = authors.id
+        ON books.author_id = authors.id 
 ";
 
-$stmt = $pdo->query($sql);
-$books = $stmt->fetchALL(PDO::FETCH_ASSOC);
+if($search !== ''){
+
+    $sql .= "
+        WHERE books.title LIKE :search
+            OR authors.first_name LIKE :search_first
+            OR authors.last_name LIKE :search_last
+    ";
+
+    $stmt = $pdo -> prepare($sql);
+    $value = "%" . $search . "%";
+    $stmt -> execute ([
+        'search' => $value,
+        'search_first' => $value,
+        'search_last' => $value
+    ]);
+
+}   else {
+    $stmt = $pdo -> query($sql);
+}
+
+$books = $stmt -> fetchALL(PDO::FETCH_ASSOC);
+
 ?>
 
 
@@ -63,29 +84,39 @@ $books = $stmt->fetchALL(PDO::FETCH_ASSOC);
 
         <section class="books-container">
 
-            <?php foreach ($books as $book): ?>
+            <?php if (empty($books)): ?>
 
-                <div class="book-card">
-                    <h2>
-                        <?= htmlspecialchars($book['title']) ?>
-                    </h2>
+                <p>
+                    Nebyly nalezeny žádné Knihy
+                </p>
 
-                    <p>
-                        <?= htmlspecialchars($book['first_name']) ?>
-                        <?= htmlspecialchars($book['last_name']) ?>
-                    </p>
+            <?php else: ?>
 
-                    <p>
-                        <?= htmlspecialchars((string) $book['publication_year']) ?>
-                    </p>
+                <?php foreach ($books as $book): ?>
+
+                    <div class="book-card">
+                        <h2>
+                            <?= htmlspecialchars($book['title']) ?>
+                        </h2>
+
+                        <p>
+                            <?= htmlspecialchars($book['first_name']) ?>
+                            <?= htmlspecialchars($book['last_name']) ?>
+                        </p>
+
+                        <p>
+                            <?= htmlspecialchars((string) $book['publication_year']) ?>
+                        </p>
 
 
-                    <button type="button">
-                        Detail
-                    </button>
-                </div>
+                        <button type="button">
+                            Detail
+                        </button>
+                    </div>
         
-            <?php endforeach; ?>
+                <?php endforeach; ?>
+
+            <?php endif; ?>
 
         </section>
 
