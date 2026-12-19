@@ -28,11 +28,11 @@
         }
 
         if(
-            $first_name === ||
-            $last_name === ||
-            $username === ||
-            $email === ||
-            $password === ||
+            $first_name === "" ||
+            $last_name === ""||
+            $username === "" ||
+            $email === ""    ||
+            $password === ""
         ) {
             $errors[] = "Vyplň všechna povinná pole.";
         }
@@ -156,6 +156,77 @@
 
             <form action="register.php" method="POST">
                 
+                <input 
+                    type="hidden" 
+                    name="csrf_token" 
+                    value = "<?= htmlspecialchars($_SESSION['csrf_token'], ENT_QUOTES, 'UTF-8') ?>"
+                    >;
+                
+                <div class="form-group">
+                    <label for="first_name"> Jméno </label>
+                    <input 
+                        type="text"
+                        id="first_name"
+                        name="first_name"
+                        maxlength = "50"
+                        value="<?= htmlspecialchars($first_name, ENT_QUOTES, 'UTF-8') ?>"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="last_name"> Přijmení </label>
+                    <input 
+                        type="text"
+                        id="last_name"
+                        name="last_name"
+                        maxlength = "50"
+                        value="<?= htmlspecialchars($last_name, ENT_QUOTES, 'UTF-8') ?>"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="email"> Email </label>
+                    <input 
+                        type="email"
+                        id="email"
+                        name="email"
+                        maxlength = "100"
+                        value="<?= htmlspecialchars($email, ENT_QUOTES, 'UTF-8') ?>"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="username"> Uživatelské Jméno </label>
+                    <input 
+                        type="text"
+                        id="username"
+                        name="username"
+                        maxlength = "50"
+                        value="<?= htmlspecialchars($username, ENT_QUOTES, 'UTF-8') ?>"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password"> Heslo </label>
+                    <input 
+                        type="password"
+                        id="password"
+                        name="password"
+                        minlength = "8"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="btn">
+                    Registrovat
+                </button>
+
+            </form>
+        </div>
     </main>
 
     <footer>
