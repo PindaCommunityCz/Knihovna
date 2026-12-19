@@ -163,3 +163,15 @@ VALUES
     1997,
     3
 );
+
+USE library_system;
+
+SELECT
+    id,
+    username,
+    first_name,
+    last_name,
+    email,
+    role,
+    created_at
+FROM users;
