@@ -196,3 +196,18 @@ footer {
     cursor: pointer;
 }
 
+.error-message {
+    background-color: #ffe2e2;
+    color: #8a0000;
+    padding: 12px;
+    margin-bottom: 15px;
+    border-radius: 6px;
+}
+
+.success-message {
+    background-color: #bfdfc7;
+    color: #19772f;
+    padding: 12px;
+    margin-bottom: 15px;
+    border-radius: 6px;
+}
