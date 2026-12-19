@@ -9,11 +9,11 @@
     $username = "";
     $email = "";
 
-    if(emtpy($_SESSION['csrf_token'])) {
+    if(empty($_SESSION['csrf_token'])) {
         $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
     }
 
-    if($SERVER["REQUEST_METHOD"] === "POST") {
+    if($_SERVER["REQUEST_METHOD"] === "POST") {
         $first_name = trim($_POST["first_name"] ?? "");
         $last_name = trim($_POST["last_name"] ?? "");
         $username = trim($_POST["username"] ?? "");
@@ -160,7 +160,7 @@
                     type="hidden" 
                     name="csrf_token" 
                     value = "<?= htmlspecialchars($_SESSION['csrf_token'], ENT_QUOTES, 'UTF-8') ?>"
-                    >;
+                    >
                 
                 <div class="form-group">
                     <label for="first_name"> Jméno </label>
