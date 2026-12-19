@@ -140,40 +140,22 @@
     </header>
 
     <main>
-        <div class="form-container">
-            <h1>Registrace</h1>
+        <div class= "form-container">
+            <h1> Registrace </h1>
+            <?php if (isset($GET["success"])) :?>
+                <p class= "success-message">
+                    Registrace proběhla úspěšně.
+                    Nyní se můžeš přihlásit.
+                </p>   
+                
+                <p>
+                    <a href="login.html"> Přejít na přihlášení </a>
+                </p>
 
-            <form>
-                <div class="form-group">
-                    <label> Jméno: </label>
-                    <input type="text">
-                </div>
+            <?php endif; ?>
 
-                <div class="form-group">
-                    <label> Příjmení: </label>
-                    <input type="text">
-                </div>
-
-                <div class="form-group">
-                    <label> Email: </label>
-                    <input type="email">
-                </div>
-
-                <div class="form-group">
-                    <label> Uživatelské jméno: </label>
-                    <input type="text">
-                </div>
-
-                <div class="form-group">
-                    <label> Heslo: </label>
-                    <input type="password">
-                </div>
-
-                <button class="btn">
-                    Registrovat
-                </button>
-            </form>
-        </div>
+            <form action="register.php" method="POST">
+                
     </main>
 
     <footer>
