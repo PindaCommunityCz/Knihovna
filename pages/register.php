@@ -26,8 +26,91 @@
         )) {
             $errors[] = "Neplatnej požadavek. Obnov stránku.";
         }
-        
 
+        if(
+            $first_name === ||
+            $last_name === ||
+            $username === ||
+            $email === ||
+            $password === ||
+        ) {
+            $errors[] = "Vyplň všechna povinná pole.";
+        }
+
+        if(
+            mb_strlen($first_name) > 50 ||
+            mb_strlen($last_name) > 50 ||
+            mb_strlen($username) > 50 ||
+            mb_strlen($email) > 100
+        ) {
+            $errors[] = "Některý údaj je příliš dlouhý.";
+        }
+
+        if(!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            $errors[] = "Neplatný email.";
+        }
+
+        if(strlen($password) < 8 || strlen($password) > 72) {
+            $errors[] = "Heslo musí mít 8 až 72 znaků.";
+        }
+
+        if(empty($errors)) {
+            $sql = "
+                SELECT id
+                FROM users
+                WHERE username = :username
+                    OR email = :email
+                LIMIT 1
+            ";
+
+            $stmt = $pdo -> prepare($sql);
+            $stmt -> execute([
+                "username" => $username,
+                "email" => $email
+            ]);
+
+            if ($stmt -> fetch()) {
+                $errors[] = "Uživatelské jméno nebo email už existuje";
+            } else {
+                $password_hash = password_hash(
+                    $password,
+                    PASSWORD_DEFAULT
+                );
+
+                $sql = "
+                    INSERT INTO users 
+                    (first_name, last_name, username, email, password_hash)
+                    VALUES
+                    (:first_name, :last_name, :username, :email, :password_hash)
+                ";
+
+            
+            $stmt = $pdo -> prepare($sql);
+
+            try {
+                $stmt -> execute([
+                    "first_name" => $first_name,
+                    "last_name" => $last_name,
+                    "username" => $username,
+                    "email" => $email,
+                    "$password_hash" => $password_hash
+            ]);
+
+
+            header("Location: register.php?succes=1");
+            exit;
+
+            }   catch(PDOException $e){
+                if ($e -> getCode() === "23000") {
+                    $errors[] = "Uživatelské jméno nebo email už existujou.";
+                } else {
+                    error_log($e -> getMessage());
+                    $errors[] = "Registraci se nepodařilo dokončit.";
+                }
+            }
+
+            }
+        }
 
     }
 ?>
