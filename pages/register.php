@@ -93,8 +93,9 @@
                     "last_name" => $last_name,
                     "username" => $username,
                     "email" => $email,
-                    "$password_hash" => $password_hash
+                    "password_hash" => $password_hash
             ]);
+         
 
 
             header("Location: register.php?succes=1");
