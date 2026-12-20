@@ -135,15 +135,23 @@
                 <li><a href="../index.html">Domů</a></li>
                 <li><a href="books.php">Knihy</a></li>
                 <li><a href="login.html">Přihlášení</a></li>
-                <li><a href="register.html">Registrace</a></li>
+                <li><a href="register.php">Registrace</a></li>
             </ul>
         </nav>
     </header>
 
     <main>
         <div class= "form-container">
+
             <h1> Registrace </h1>
-            <?php if (isset($GET["success"])) :?>
+
+            <?php foreach($errors as $error): ?>
+                <p class="error-message">
+                    <?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8') ?>
+                </p>
+            <?php endforeach; ?>
+
+            <?php if (isset($_GET["success"])) :?>
                 <p class= "success-message">
                     Registrace proběhla úspěšně.
                     Nyní se můžeš přihlásit.
@@ -237,3 +245,6 @@
         </p>
 
     </footer>
+
+    </body>
+    </html>
