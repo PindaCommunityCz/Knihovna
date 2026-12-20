@@ -98,7 +98,7 @@
          
 
 
-            header("Location: register.php?succes=1");
+            header("Location: register.php?success=1");
             exit;
 
             }   catch(PDOException $e){
