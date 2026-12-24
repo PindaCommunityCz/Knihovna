@@ -4,7 +4,6 @@ USE library_system;
 
 CREATE TABLE users (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    username VARCHAR(50) NOT NULL UNIQUE,
     first_name VARCHAR(50) NOT NULL,
     last_name VARCHAR(50) NOT NULL,
     email VARCHAR(100) NOT NULL UNIQUE,
@@ -115,9 +114,9 @@ CREATE TABLE reviews (
 INSERT INTO users
 (username, first_name, last_name, email, password_hash, role)
 VALUES
-('admin', 'Admin', 'System', 'admin@library.cz', 'admin123', 'ADMIN'),
-('novak', 'Jan', 'Novák', 'jan.novak@email.cz', 'heslo123', 'USER'),
-('svoboda', 'Petr', 'Svoboda', 'petr.svoboda@email.cz', 'heslo123', 'USER');
+('Admin', 'System', 'admin@library.cz', 'admin123', 'ADMIN'),
+('Jan', 'Novák', 'jan.novak@email.cz', 'heslo123', 'USER'),
+('Petr', 'Svoboda', 'petr.svoboda@email.cz', 'heslo123', 'USER');
 
 INSERT INTO authors
 (first_name, last_name, birth_date, nationality)
@@ -127,10 +126,9 @@ VALUES
 ('J. K.', 'Rowling', '1965-07-31', 'Britská');
 
 INSERT INTO users
-(username, first_name, last_name, email, password_hash, role)
+(first_name, last_name, email, password_hash, role)
 VALUES
-('matula', 'Jan', 'Matula', 'jan.matula@email.cz', 'heslo123', 'USER'),
-('janda', 'Petr', 'Janda', 'petr.janda@email.cz', 'heslo123', 'USER');
+('Admin', 'System', 'admin@library.cz', '...', 'ADMIN');
 
 INSERT INTO books
 (title, isbn, description, publication_year, author_id)
@@ -185,6 +183,9 @@ on authors(last_name);
 
 create index idx_books_publication_year
 on books(publication_year);
+
+ALTER TABLE users
+DROP COLUMN username;
 
 
 
