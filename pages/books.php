@@ -85,6 +85,9 @@ $books = $stmt -> fetchALL(PDO::FETCH_ASSOC);
 
         <h1 class="page-title">Seznam knih</h1>
 
+        <!--  formulár díky tomuto odešle dotaz přes URL na stránku books PHP,
+            jinak jde o textové pole pro zadání výrazu            
+        -->
         <form class="search-box" method="GET" action="books.php">
             <input
                 type="text"
@@ -101,6 +104,7 @@ $books = $stmt -> fetchALL(PDO::FETCH_ASSOC);
 
         <section class="books-container">
 
+            <!-- tohle udělá to, že pokud pole books nemá zádné záznamny zobrazí prázdnou kartu -->
             <?php if (empty($books)): ?>
 
                 <p>
@@ -109,6 +113,7 @@ $books = $stmt -> fetchALL(PDO::FETCH_ASSOC);
 
             <?php else: ?>
 
+                <!-- projde všechny knihy z databáze a vykreslí jejich karty -->
                 <?php foreach ($books as $book): ?>
 
                     <div class="book-card">
