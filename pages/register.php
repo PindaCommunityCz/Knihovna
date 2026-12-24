@@ -10,7 +10,6 @@
     // určí výchozí hodnoty těchto polí
     $first_name = "";
     $last_name = "";
-    $username = "";
     $email = "";
 
     // tohle určí to, že CSRF token se vygeneruje pokud ještě neexistuje
@@ -25,7 +24,6 @@
         // tohle načte a ořízne textový vstupy 
         $first_name = trim($_POST["first_name"] ?? "");
         $last_name = trim($_POST["last_name"] ?? "");
-        $username = trim($_POST["username"] ?? "");
         $email = trim($_POST["email"] ?? "");
         $password = trim($_POST["password"] ?? "");
 
@@ -42,7 +40,6 @@
         if(
             $first_name === "" ||
             $last_name === ""||
-            $username === "" ||
             $email === ""    ||
             $password === ""
         ) {
@@ -53,7 +50,6 @@
         if(
             mb_strlen($first_name) > 50 ||
             mb_strlen($last_name) > 50 ||
-            mb_strlen($username) > 50 ||
             mb_strlen($email) > 100
         ) {
             $errors[] = "Některý údaj je příliš dlouhý.";
@@ -76,19 +72,17 @@
             $sql = "
                 SELECT id
                 FROM users
-                WHERE username = :username
-                    OR email = :email
+                    WHERE email = :email
                 LIMIT 1
             ";
 
             $stmt = $pdo -> prepare($sql);
             $stmt -> execute([
-                "username" => $username,
                 "email" => $email
             ]);
 
             if ($stmt -> fetch()) {
-                $errors[] = "Uživatelské jméno nebo email už existuje";
+                $errors[] = "Tento email už existuje";
             } else {
 
                 // tohle zahashuje heslo, pro bezpečnost 
@@ -100,9 +94,9 @@
                 // tady se vloží novej uživatel 
                 $sql = "
                     INSERT INTO users 
-                    (first_name, last_name, username, email, password_hash)
+                    (first_name, last_name, email, password_hash)
                     VALUES
-                    (:first_name, :last_name, :username, :email, :password_hash)
+                    (:first_name, :last_name, :email, :password_hash)
                 ";
 
             
@@ -112,7 +106,6 @@
                 $stmt -> execute([
                     "first_name" => $first_name,
                     "last_name" => $last_name,
-                    "username" => $username,
                     "email" => $email,
                     "password_hash" => $password_hash
             ]);
@@ -235,19 +228,6 @@
                         name="email"
                         maxlength = "100"
                         value="<?= htmlspecialchars($email, ENT_QUOTES, 'UTF-8') ?>"
-                        required
-                    >
-                </div>
-
-                <!-- username -->
-                <div class="form-group">
-                    <label for="username"> Uživatelské Jméno </label>
-                    <input 
-                        type="text"
-                        id="username"
-                        name="username"
-                        maxlength = "50"
-                        value="<?= htmlspecialchars($username, ENT_QUOTES, 'UTF-8') ?>"
                         required
                     >
                 </div>
