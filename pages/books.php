@@ -8,7 +8,7 @@ require_once __DIR__. "/../config/db.php";
 $search = trim($_GET['search'] ?? '');
 
 
-//
+// tohle spojí knihy z sql s jejich autory
 $sql = "
     SELECT
         books.*,
@@ -19,16 +19,24 @@ $sql = "
         ON books.author_id = authors.id 
 ";
 
+
+
 if($search !== ''){
 
+    // když uživatel začne něco hledat rozšíří se to o podmínku like
     $sql .= "
         WHERE books.title LIKE :search
             OR authors.first_name LIKE :search_first
             OR authors.last_name LIKE :search_last
     ";
 
+    // tohle jednoduše připraví dotaz
     $stmt = $pdo -> prepare($sql);
+
+    // tohle umožní hledat i pouze podle kouksů text který zadáme
     $value = "%" . $search . "%";
+
+    // tohle spustí dotaz a dosadí to hodnoty do paramterů které chceme hledat
     $stmt -> execute ([
         'search' => $value,
         'search_first' => $value,
@@ -36,9 +44,12 @@ if($search !== ''){
     ]);
 
 }   else {
+
+    // tohle nám udělá to že bez hledaného výrazu to prostě vyhledá všechno
     $stmt = $pdo -> query($sql);
 }
 
+// tohle vrátí pole knih
 $books = $stmt -> fetchALL(PDO::FETCH_ASSOC);
 
 ?>
