@@ -175,5 +175,17 @@ SELECT
     role,
     created_at
 FROM users;
+USE library_system;
+
+create index idx_books_title
+on books(title);
+
+create index idx_authors_last_name
+on authors(last_name);
+
+create index idx_books_publication_year
+on books(publication_year);
+
+
 
 
