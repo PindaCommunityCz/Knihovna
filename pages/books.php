@@ -1,8 +1,14 @@
 <?php
 
+
+// načte připojení ze sdílenýho souboru
 require_once __DIR__. "/../config/db.php";
+
+// díky tomuto přečte search parametr z url a ořízne bílé znaky na začátku a konci
 $search = trim($_GET['search'] ?? '');
 
+
+//
 $sql = "
     SELECT
         books.*,
