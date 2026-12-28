@@ -72,9 +72,9 @@ $books = $stmt -> fetchALL(PDO::FETCH_ASSOC);
             </div>
 
             <ul class="nav-links">
-                <li><a href="../index.html">Domů</a></li>
+                <li><a href="../index.php">Domů</a></li>
                 <li><a href="books.php">Knihy</a></li>
-                <li><a href="login.html">Přihlášení</a></li>
+                <li><a href="login.php">Přihlášení</a></li>
                 <li><a href="register.php">Registrace</a></li>
             </ul>
 
