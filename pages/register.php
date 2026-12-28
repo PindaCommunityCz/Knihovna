@@ -4,7 +4,7 @@
     // spustí session, kde se ukládá CSRF token
     session_start();
 
-    // pole pro chybové hlášky
+    // pole pro chybové hlášky 
     $errors = [];
 
     // určí výchozí hodnoty těchto polí
@@ -150,9 +150,9 @@
             </div>
 
             <ul class="nav-links">
-                <li><a href="../index.html">Domů</a></li>
+                <li><a href="../index.php">Domů</a></li>
                 <li><a href="books.php">Knihy</a></li>
-                <li><a href="login.html">Přihlášení</a></li>
+                <li><a href="login.php">Přihlášení</a></li>
                 <li><a href="register.php">Registrace</a></li>
             </ul>
         </nav>
@@ -178,7 +178,7 @@
                 </p>   
                 
                 <p>
-                    <a href="login.html"> Přejít na přihlášení </a>
+                    <a href="login.php"> Přejít na přihlášení </a>
                 </p>
 
             <?php endif; ?>
