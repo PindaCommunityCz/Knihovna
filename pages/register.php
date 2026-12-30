@@ -1,8 +1,9 @@
 <?php
-    require_once __DIR__. "/../config/db.php";
 
     // spustí session, kde se ukládá CSRF token
     session_start();
+
+    require_once __DIR__. "/../config/db.php";
 
     // pole pro chybové hlášky 
     $errors = [];
@@ -143,19 +144,11 @@
     <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
-    <header>
-        <nav class="navbar">
-            <div class="logo">
-                KNIHOVNA
-            </div>
 
-            <ul class="nav-links">
-                <li><a href="../index.php">Domů</a></li>
-                <li><a href="books.php">Knihy</a></li>
-                <li><a href="login.php">Přihlášení</a></li>
-                <li><a href="register.php">Registrace</a></li>
-            </ul>
-        </nav>
+    <header>
+ 
+        <?php require_once __DIR__ . "/../includes/menu.php"; ?>
+
     </header>
 
     <main>

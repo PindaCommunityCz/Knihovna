@@ -1,5 +1,6 @@
 <?php
 
+session_start();
 
 // načte připojení ze sdílenýho souboru
 require_once __DIR__. "/../config/db.php";
@@ -64,21 +65,11 @@ $books = $stmt -> fetchALL(PDO::FETCH_ASSOC);
     <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
+
     <header>
-        <nav class="navbar">
-
-            <div class="logo">
-                KNIHOVNA
-            </div>
-
-            <ul class="nav-links">
-                <li><a href="../index.php">Domů</a></li>
-                <li><a href="books.php">Knihy</a></li>
-                <li><a href="login.php">Přihlášení</a></li>
-                <li><a href="register.php">Registrace</a></li>
-            </ul>
-
-        </nav>
+ 
+        <?php require_once __DIR__ . "/../includes/menu.php"; ?>
+ 
     </header>
 
     <main>

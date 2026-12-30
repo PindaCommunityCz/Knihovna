@@ -14,32 +14,11 @@ session_start();
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+
     <header>
-        <nav class="navbar">
-
-            <div class="logo">
-                KNIHOVNA
-            </div>
-
-        <!-- Toto navigacni menu je upraveny tak aby to cele zjednodusilo a prihlasenym uzivatelum se ukazovaly jine odkazy nez odhlasenym -->
-        <ul class="nav-links">
-            <li><a href="index.php">Domů</a></li>
-            <li><a href="pages/books.php">Knihy</a></li>
-
-            <?php if (isset($_SESSION["user_id"])): ?>
-                <li><a href="pages/logout.php"> Odhlásit se </a></li>  
-
-            <?php else: ?>
-                <li><a href="pages/login.php">Přihlášení</a></li>
-
-                <li><a href="pages/register.php">Registrace</a></li>
-
-            <?php endif; ?>
-
-        </ul>
-
-         </nav>
-        
+ 
+        <?php require_once __DIR__ . "/includes/menu.php"; ?>
+ 
     </header>
 
     <main>
