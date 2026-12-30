@@ -9,13 +9,27 @@ require_once __DIR__. "/../config/db.php";
 $search = trim($_GET['search'] ?? '');
 
 
-// tohle spojí knihy z sql s jejich autory
+// tohle spojí knihy z sql s jejich autory, zároveň už by to mělo i brát v potaz to jestli jsou půjčené nebo jsou volné
 $sql = "
     SELECT
         books.*,
         authors.first_name,
         authors.last_name
+
+        CASE
+            WHEN EXISTS (
+                SELECT 1
+                FROM loans
+                WHERE loans.book_id = books.id
+                    AND loans.return_date IS NULL
+                    AND loans. status IN ('BORROWED', 'OVERDUE') 
+            )
+            THEN 'BORROWED'
+            ELSE 'AVAILABLE'
+        END AS availability
+
     FROM books
+
     JOIN authors
         ON books.author_id = authors.id 
 ";
