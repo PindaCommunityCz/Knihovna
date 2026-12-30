@@ -132,8 +132,23 @@ $books = $stmt -> fetchALL(PDO::FETCH_ASSOC);
                         </p>
 
                         <p>
+                            Rok vydání:
                             <?= htmlspecialchars((string) $book['publication_year']) ?>
                         </p>
+
+                        <?php if ($book["availability"] === "AVAILABLE"): ?>
+
+                            <p class = "book-available">
+                                Dustupná
+                            </p>
+
+                        <?php else: ?>
+
+                            <p class = "book-borrowed">
+                                Půjčená
+                            </p>
+
+                        <? php endif; ?>
 
 
                         <button type="button">

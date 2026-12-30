@@ -211,3 +211,15 @@ footer {
     margin-bottom: 15px;
     border-radius: 6px;
 }
+
+.book-available {
+    color: #218838;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.book-borrowed {
+    color: #c20303;
+    font-weight: bold;
+    margin-top: 10px;
+}
