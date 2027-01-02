@@ -166,7 +166,6 @@ USE library_system;
 
 SELECT
     id,
-    username,
     first_name,
     last_name,
     email,
@@ -187,6 +186,20 @@ on books(publication_year);
 ALTER TABLE users
 DROP COLUMN username;
 
+USE library_system;
 
+ALTER TABLE loans 
+ADD COLUMN active_book_id INT
+GENERATED ALWAYS AS (
+	CASE
+    WHEN return_date IS NULL
+		AND status IN ('BORROWED', 'OVERDUE')
+	THEN book_id
+    ELSE NULL 
+	END 
+) STORED;
+
+CREATE UNIQUE INDEX idx_loans_active_book
+ON loans(active_book_id);
 
 
