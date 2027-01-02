@@ -14,7 +14,7 @@ $sql = "
     SELECT
         books.*,
         authors.first_name,
-        authors.last_name
+        authors.last_name,
 
         CASE
             WHEN EXISTS (
@@ -22,7 +22,7 @@ $sql = "
                 FROM loans
                 WHERE loans.book_id = books.id
                     AND loans.return_date IS NULL
-                    AND loans. status IN ('BORROWED', 'OVERDUE') 
+                    AND loans.status IN ('BORROWED', 'OVERDUE') 
             )
             THEN 'BORROWED'
             ELSE 'AVAILABLE'
@@ -148,7 +148,7 @@ $books = $stmt -> fetchALL(PDO::FETCH_ASSOC);
                                 Půjčená
                             </p>
 
-                        <? php endif; ?>
+                        <?php endif; ?>
 
 
                         <button type="button">
